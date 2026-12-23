@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Photo credits – RythuAasara</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="credits">
+<main class="wrap">
+  <div class="page-head">
+    <h1 data-i18n="credits.title"></h1>
+    <p data-i18n="credits.sub"></p>
+  </div>
+  <div id="list" class="grid g3"></div>
+</main>
+<script src="/js/icons.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/app.js"></script>
+<script>
+RA.start(async () => {
+  const list = await fetch('/img/credits.json').then((r) => r.json());
+  document.getElementById('list').innerHTML = list.map((c) => `
+    <div class="card" style="padding:0;overflow:hidden">
+      <div style="height:150px;background:var(--straw) center/cover url(${RA.esc(c.file)})"></div>
+      <div style="padding:12px 14px" class="small">
+        <b>${RA.esc(c.title.replace(/\.jpg$/i, ''))}</b><br>
+        ${RA.esc(c.author)} · <a href="${RA.esc(c.licenseUrl || c.source)}" target="_blank" rel="noopener">${RA.esc(c.license)}</a><br>
+        <a href="${RA.esc(c.source)}" target="_blank" rel="noopener">Wikimedia Commons</a>
+      </div></div>`).join('');
+});
+</script>
+</body>
+</html>

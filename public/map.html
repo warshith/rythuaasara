@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Outbreak map – RythuAasara</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="map">
+<main class="wrap">
+  <div class="page-head">
+    <h1 data-i18n="map.title"></h1>
+    <p data-i18n="map.sub"></p>
+  </div>
+
+  <div class="map-layout">
+    <div>
+      <div id="map" role="application" data-i18n-label="map.title"></div>
+      <div class="legend" style="margin-top:10px">
+        <span><i style="background:var(--amber)"></i><span data-i18n="status.reported"></span></span>
+        <span><i style="background:var(--brick)"></i><span data-i18n="status.confirmed"></span></span>
+        <span><i style="background:var(--leaf)"></i><span data-i18n="status.resolved"></span></span>
+        <span><i style="background:#3b78b8;border-radius:50%"></i><span data-i18n="map.you"></span></span>
+      </div>
+      <p class="muted small" style="margin:8px 0 0" data-i18n="map.rule"></p>
+    </div>
+
+    <aside class="stack">
+      <div class="card">
+        <button class="btn big" id="reportBtn" style="width:100%"></button>
+        <p class="muted small" style="margin:8px 0 0" data-i18n="map.report.help"></p>
+      </div>
+      <div class="card">
+        <h3 data-i18n="map.filter"></h3>
+        <div class="field"><select id="fCrop" data-i18n-label="label.crop"></select></div>
+        <div class="field" style="margin:0"><select id="fStatus" data-i18n-label="map.status"></select></div>
+      </div>
+      <div class="card">
+        <h3 data-i18n="map.nearby"></h3>
+        <div id="nearby"></div>
+      </div>
+      <div class="card" id="mineCard" hidden>
+        <h3 data-i18n="map.mine"></h3>
+        <div id="mine"></div>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="/vendor/leaflet/leaflet.js"></script>
+<script src="/js/icons.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/shared.js"></script>
+<script src="/js/forms.js"></script>
+<script src="/js/map.js"></script>
+</body>
+</html>

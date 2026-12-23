@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alerts – RythuAasara</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="notifications">
+<main class="wrap">
+  <div class="page-head">
+    <h1 data-i18n="al.title"></h1>
+    <p data-i18n="al.sub"></p>
+  </div>
+  <div class="card soft" style="margin-bottom:22px">
+    <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center">
+      <div id="filterInfo" class="small"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <button class="btn small ghost" id="pushBtn"></button>
+        <button class="btn small ghost" id="readBtn" data-i18n="al.markread"></button>
+      </div>
+    </div>
+  </div>
+  <div id="feed"></div>
+
+  <section class="section">
+    <h2 data-i18n="al.tips"></h2>
+    <p class="muted" data-i18n="al.tips.sub"></p>
+    <div id="tips" class="grid g2"></div>
+  </section>
+</main>
+<script src="/js/icons.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/shared.js"></script>
+<script src="/js/notifications.js"></script>
+</body>
+</html>

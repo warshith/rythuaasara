@@ -1,0 +1,20 @@
+{
+  "name": "rythuaasara",
+  "version": "1.0.0",
+  "description": "RythuAasara - Smart crop disease and pest detection and farmer assistance platform",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "engines": {
+    "node": ">=22.5"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "leaflet": "^1.9.4",
+    "multer": "^2.5.0"
+  }
+}

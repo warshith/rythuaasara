@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My field – RythuAasara</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="diary">
+<main class="wrap">
+  <div class="page-head">
+    <span class="tag-stamp" data-i18n="home.diary.stamp"></span>
+    <h1 style="margin-top:10px" data-i18n="dia.title"></h1>
+    <p data-i18n="dia.sub"></p>
+  </div>
+
+  <div class="grid g2" style="align-items:start">
+    <div class="card green">
+      <h2 style="font-size:1.3rem"><svg class="ic" viewBox="0 0 24 24"><path d="M8 10h6v10.5H8zM9.5 10V7.5h3.5V10M13 8.5h3.5l2 -1.5M17.5 10.5l2.5-.5M17.5 13l2.5.7"/></svg> <span data-i18n="spray.title"></span></h2>
+      <div id="sprayBox"></div>
+    </div>
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+        <h2 style="font-size:1.3rem;margin:0" data-i18n="dia.entries"></h2>
+        <button class="btn" id="addBtn"></button>
+      </div>
+      <div id="plotChips" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px"></div>
+      <div id="list"></div>
+    </div>
+  </div>
+</main>
+<script src="/js/icons.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/shared.js"></script>
+<script src="/js/forms.js"></script>
+<script src="/js/diary.js"></script>
+</body>
+</html>

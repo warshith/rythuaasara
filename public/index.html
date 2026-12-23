@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RythuAasara – Smart Farming. Healthy Crops. Better Future.</title>
+  <meta name="description" content="Crop disease and pest help for paddy, chilli, cotton and tomato farmers – in Telugu and English.">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="home">
+
+<section class="hero" id="hero">
+  <div class="wrap">
+    <span class="tag-stamp" data-i18n="home.stamp"></span>
+    <h1 data-i18n="home.title"></h1>
+    <p class="lead" data-i18n="home.lead"></p>
+    <div class="cta">
+      <a class="btn light big" href="/scan"><svg class="ic" viewBox="0 0 24 24"><path d="M3.5 8.5h3.2l1.8-2.8h7l1.8 2.8h3.2v10.5h-17z"/><circle cx="12" cy="13.5" r="3.6"/></svg> <span data-i18n="home.cta.scan"></span></a>
+      <a class="btn ghost big" href="/assistant"><svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg> <span data-i18n="home.cta.voice"></span></a>
+    </div>
+  </div>
+</section>
+<svg class="hero-edge" viewBox="0 0 1200 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 34V18C80 6 160 4 250 14s170 16 270 6 190-20 290-14 190 22 390 12V34z" fill="currentColor"/></svg>
+
+<main>
+  <!-- live conditions for the farmer's own location -->
+  <section class="section" style="padding-top:8px">
+    <div class="wrap">
+      <h2 data-i18n="home.today"></h2>
+      <div id="strip" class="strip"></div>
+    </div>
+  </section>
+
+  <section class="section" id="crops">
+    <div class="wrap">
+      <h2><span class="scribble" data-i18n="home.crops"></span></h2>
+      <p class="muted" data-i18n="home.crops.sub"></p>
+      <div id="cropGrid" class="grid g4" style="margin-top:18px"></div>
+    </div>
+  </section>
+
+  <div class="furrow" aria-hidden="true"></div>
+
+  <section class="section">
+    <div class="wrap">
+      <h2 data-i18n="home.how"></h2>
+      <ol class="steps" style="margin-top:22px">
+        <li><h3 data-i18n="home.how1.t"></h3><p data-i18n="home.how1.d"></p></li>
+        <li><h3 data-i18n="home.how2.t"></h3><p data-i18n="home.how2.d"></p></li>
+        <li><h3 data-i18n="home.how3.t"></h3><p data-i18n="home.how3.d"></p></li>
+        <li><h3 data-i18n="home.how4.t"></h3><p data-i18n="home.how4.d"></p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="pic" id="picField" role="img" aria-label="Farmer in a field"></div>
+      <div>
+        <span class="tag-stamp" data-i18n="home.diary.stamp"></span>
+        <h2 style="margin-top:12px" data-i18n="home.diary.t"></h2>
+        <p data-i18n="home.diary.d"></p>
+        <a class="btn brown" href="/diary" data-i18n="home.diary.cta"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid g3">
+        <a class="card" href="/map" style="text-decoration:none;color:inherit"><h3 data-i18n="home.f.map.t"></h3><p class="muted" data-i18n="home.f.map.d"></p></a>
+        <a class="card" href="/weather" style="text-decoration:none;color:inherit"><h3 data-i18n="home.f.wx.t"></h3><p class="muted" data-i18n="home.f.wx.d"></p></a>
+        <a class="card" href="/notifications" style="text-decoration:none;color:inherit"><h3 data-i18n="home.f.al.t"></h3><p class="muted" data-i18n="home.f.al.d"></p></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card soft">
+        <h3 data-i18n="home.about.t"></h3>
+        <p style="margin:0" data-i18n="home.about.d"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="/js/icons.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/shared.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

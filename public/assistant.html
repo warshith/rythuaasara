@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Farmer assistant – RythuAasara</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body data-page="assistant">
+<main class="wrap">
+  <div class="page-head">
+    <h1 data-i18n="as.title"></h1>
+    <p data-i18n="as.sub"></p>
+  </div>
+
+  <div id="modeBanner"></div>
+
+  <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));align-items:start">
+    <div class="card" style="grid-column:span 2;min-width:0" id="chatCard">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px" id="cropChips"></div>
+      <div id="chat" class="chat" aria-live="polite"></div>
+      <div id="sugg" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px"></div>
+      <form id="form" class="compose">
+        <button type="button" class="mic" id="micBtn" data-i18n-label="as.mic">
+          <svg class="ic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6"/></svg>
+        </button>
+        <textarea id="msg" rows="2" data-i18n-ph="as.ph" maxlength="600"></textarea>
+        <button class="btn big" style="flex:none" data-i18n-label="as.send"><svg class="ic" viewBox="0 0 24 24"><path d="M21 3.5 10.5 14M21 3.5l-6.5 17-4-6.5-6.5-4z"/></svg></button>
+      </form>
+      <p class="muted small" id="micMsg" style="margin:8px 0 0;min-height:1.3em"></p>
+    </div>
+
+    <div class="stack" style="min-width:0">
+      <div class="card green">
+        <h3 data-i18n="as.tr.t"></h3>
+        <p class="muted" data-i18n="as.tr.d"></p>
+        <button class="btn" id="trOpen"></button>
+      </div>
+      <div class="card">
+        <h3 data-i18n="as.help.t"></h3>
+        <p style="margin:0" data-i18n="as.help.d"></p>
+        <p style="margin:8px 0 0"><b>1800-180-1551</b> <span class="muted small" data-i18n="foot.kisan"></span></p>
+      </div>
+    </div>
+  </div>
+
+  <section class="section">
+    <h2 data-i18n="as.faq"></h2>
+    <div id="faq" class="card"></div>
+  </section>
+</main>
+<script src="/js/icons.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/app.js"></script>
+<script src="/js/shared.js"></script>
+<script src="/js/assistant.js"></script>
+</body>
+</html>
