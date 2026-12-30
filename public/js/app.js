@@ -67,7 +67,44 @@
     return id;
   };
 
-  RA.api = async (path, { method = 'GET', body, form } = {}) => {
+  // If the server's weather source refuses it, fetch the same forecast from this browser and pass it on.
+  RA.seedWeather = async (lat, lng) => {
+    const u = new URL('https://api.open-meteo.com/v1/forecast');
+    u.searchParams.set('latitude', Number(lat).toFixed(4));
+    u.searchParams.set('longitude', Number(lng).toFixed(4));
+    u.searchParams.set('current', 'temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m');
+    u.searchParams.set('hourly', 'temperature_2m,relative_humidity_2m,precipitation_probability,precipitation,wind_speed_10m');
+    u.searchParams.set('daily', 'weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max');
+    u.searchParams.set('timezone', 'auto');
+    u.searchParams.set('forecast_days', '7');
+    const r = await fetch(u);
+    if (!r.ok) return false;
+    const forecast = await r.json();
+    const res = await RA.rawApi('/weather/seed', { method: 'POST', body: { lat: Number(lat), lng: Number(lng), forecast } });
+    return !!res.accepted;
+  };
+
+  RA.api = async (path, opts = {}) => {
+    try {
+      const out = await RA.rawApi(path, opts);
+      // notifications answer 200 even when weather failed; use the same fallback once
+      const m = /^\/notifications\?lat=(-?[\d.]+)&lng=(-?[\d.]+)/.exec(path);
+      if (m && out && out.weatherOk === false && !opts._retried) {
+        try { if (await RA.seedWeather(m[1], m[2])) return RA.api(path, { ...opts, _retried: true }); } catch { /* keep the original answer */ }
+      }
+      return out;
+    } catch (e) {
+      const m = /^\/(weather|spray)\?lat=(-?[\d.]+)&lng=(-?[\d.]+)/.exec(path);
+      if (m && e && e.code === 'weather_unavailable' && !opts._retried) {
+        let ok = false;
+        try { ok = await RA.seedWeather(m[2], m[3]); } catch { /* fall through to the original error */ }
+        if (ok) return RA.api(path, { ...opts, _retried: true });
+      }
+      throw e;
+    }
+  };
+
+  RA.rawApi = async (path, { method = 'GET', body, form } = {}) => {
     const headers = { 'X-Device-Id': RA.device() };
     let payload;
     if (form) payload = form;

@@ -3,6 +3,7 @@
 
 const cache = new Map(); // "lat,lng" -> { at, data }
 const TTL = 15 * 60 * 1000;
+let lastUpstreamFailure = 0; // when Open-Meteo last refused this server (e.g. HTTP 429 on shared hosting)
 
 async function fetchForecast(lat, lng) {
   const key = `${lat.toFixed(2)},${lng.toFixed(2)}`;
@@ -18,12 +19,52 @@ async function fetchForecast(lat, lng) {
   url.searchParams.set('timezone', 'auto');
   url.searchParams.set('forecast_days', '7');
 
-  const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
-  if (!res.ok) throw new Error(`Open-Meteo HTTP ${res.status}`);
+  let res;
+  try { res = await fetch(url, { signal: AbortSignal.timeout(15000) }); }
+  catch (e) { lastUpstreamFailure = Date.now(); throw e; }
+  if (!res.ok) { lastUpstreamFailure = Date.now(); throw new Error(`Open-Meteo HTTP ${res.status}`); }
   const data = await res.json();
   cache.set(key, { at: Date.now(), data });
   if (cache.size > 300) cache.delete(cache.keys().next().value);
   return data;
+}
+
+// Open-Meteo limits each IP address, and shared hosts can hit that limit. When it refuses the
+// server, the visitor's own browser fetches the same forecast and hands it over. We only accept it
+// while the server itself is being refused, and only if every number is in a believable range.
+function upstreamRefusing() { return Date.now() - lastUpstreamFailure < 10 * 60 * 1000; }
+
+function seedForecast(lat, lng, f) {
+  const key = `${lat.toFixed(2)},${lng.toFixed(2)}`;
+  const hit = cache.get(key);
+  if (hit && Date.now() - hit.at < TTL) return true;      // we already have fresh data
+  if (!upstreamRefusing()) return false;                  // server can fetch by itself, no need
+  const num = (a, n, lo, hi) => Array.isArray(a) && a.length >= n && a.length <= 400 && a.every((v) => v === null || (typeof v === 'number' && v >= lo && v <= hi));
+  try {
+    const h = f.hourly, d = f.daily, c = f.current;
+    if (!c || typeof c.time !== 'string' || !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(c.time)) return false;
+    if (Math.abs(Date.now() - Date.parse(c.time + 'Z')) > 36 * 3600 * 1000) return false; // roughly "now" in any timezone
+    const n = h.time.length;
+    if (!Array.isArray(h.time) || n < 72 || n > 400 || !h.time.every((t) => typeof t === 'string' && t.length <= 20)) return false;
+    for (const [k, lo, hi] of [['temperature_2m', -40, 60], ['relative_humidity_2m', 0, 100], ['precipitation_probability', 0, 100], ['precipitation', 0, 500], ['wind_speed_10m', 0, 250]]) {
+      if (!num(h[k], n, lo, hi) || h[k].length !== n) return false;
+    }
+    const m = d.time.length;
+    if (!Array.isArray(d.time) || m < 3 || m > 16) return false;
+    for (const [k, lo, hi] of [['weather_code', 0, 99], ['temperature_2m_max', -40, 60], ['temperature_2m_min', -40, 60], ['precipitation_sum', 0, 1500], ['precipitation_probability_max', 0, 100], ['wind_speed_10m_max', 0, 250]]) {
+      if (!num(d[k], m, lo, hi) || d[k].length !== m) return false;
+    }
+    for (const [k, lo, hi] of [['temperature_2m', -40, 60], ['relative_humidity_2m', 0, 100], ['apparent_temperature', -60, 70], ['precipitation', 0, 500], ['weather_code', 0, 99], ['wind_speed_10m', 0, 250]]) {
+      if (typeof c[k] !== 'number' || c[k] < lo || c[k] > hi) return false;
+    }
+  } catch { return false; }
+  // keep only the fields we use, so nothing else from the browser is stored
+  const clean = {
+    current: f.current, hourly: f.hourly, daily: f.daily,
+    timezone: typeof f.timezone === 'string' ? f.timezone.slice(0, 40) : undefined,
+  };
+  cache.set(key, { at: Date.now() - TTL / 2, data: clean }); // trusted for ~7 minutes only
+  return true;
 }
 
 // Stats over the next `hours` hours, starting from the current hour.
@@ -180,4 +221,4 @@ function sprayWindows(forecast) {
   return { hours, windows: best };
 }
 
-module.exports = { fetchForecast, windowStats, assessRisks, buildAlerts, sprayWindows };
+module.exports = { fetchForecast, seedForecast, windowStats, assessRisks, buildAlerts, sprayWindows };

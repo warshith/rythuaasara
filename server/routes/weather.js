@@ -16,6 +16,14 @@ function readLatLng(req, res) {
   return { lat, lng };
 }
 
+// Used by the browser when Open-Meteo is refusing the server (see seedForecast in lib/weather.js).
+router.post('/weather/seed', wrap(async (req, res) => {
+  const lat = parseFloat(req.body && req.body.lat);
+  const lng = parseFloat(req.body && req.body.lng);
+  if (!validLatLng(lat, lng) || !req.body.forecast) return res.status(400).json({ error: 'bad_location', message: 'Location is missing or invalid.' });
+  res.json({ accepted: W.seedForecast(lat, lng, req.body.forecast) });
+}));
+
 router.get('/weather', wrap(async (req, res) => {
   const p = readLatLng(req, res);
   if (!p) return;
