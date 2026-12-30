@@ -14,7 +14,8 @@ app.use(express.json({ limit: '100kb' }));
 // Basic security headers (no inline scripts are used by the site)
 app.use((req, res, next) => {
   res.set('X-Content-Type-Options', 'nosniff');
-  res.set('Referrer-Policy', 'same-origin');
+  // OpenStreetMap tile servers refuse requests with no Referer, so send the origin only.
+  res.set('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.set('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=(self)');
   next();
 });
