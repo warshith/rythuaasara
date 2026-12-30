@@ -21,7 +21,7 @@ router.get('/weather', wrap(async (req, res) => {
   if (!p) return;
   let f;
   try { f = await W.fetchForecast(p.lat, p.lng); }
-  catch { return res.status(502).json({ error: 'weather_unavailable', message: 'Weather service is not reachable right now.' }); }
+  catch (e) { console.error('[weather]', e.message, e.cause ? e.cause.code || e.cause.message : ''); return res.status(502).json({ error: 'weather_unavailable', message: 'Weather service is not reachable right now.', detail: e.message }); }
 
   const stats = W.windowStats(f, 72);
   res.json({
@@ -41,7 +41,7 @@ router.get('/spray', wrap(async (req, res) => {
   if (!p) return;
   let f;
   try { f = await W.fetchForecast(p.lat, p.lng); }
-  catch { return res.status(502).json({ error: 'weather_unavailable', message: 'Weather service is not reachable right now.' }); }
+  catch (e) { console.error('[weather]', e.message, e.cause ? e.cause.code || e.cause.message : ''); return res.status(502).json({ error: 'weather_unavailable', message: 'Weather service is not reachable right now.', detail: e.message }); }
   res.json({ ...W.sprayWindows(f), now: f.current.time });
 }));
 
