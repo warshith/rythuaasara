@@ -1,0 +1,24 @@
+# Render blueprint for RythuAasara.
+# Free plan: the site sleeps after ~15 min idle and its disk resets on restart,
+# so outbreak reports, diary entries and uploads are lost then.
+# For lasting data, switch plan to "starter" and uncomment the disk block.
+services:
+  - type: web
+    name: rythuaasara
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash
+      - key: GEMINI_API_KEY
+        sync: false   # you paste this in the Render dashboard; it is never stored in git
+    # disk:
+    #   name: rythuaasara-data
+    #   mountPath: /opt/render/project/src/data
+    #   sizeGB: 1
